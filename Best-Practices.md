@@ -97,4 +97,12 @@
 
 ### Reducers
 
+- **Initial State**:
 
+- **Nested Data Structures**:
+
+- **Combined Reducer**:
+
+- **Clarification for Initial State**:
+
+- **Nested Reducers**:
