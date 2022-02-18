@@ -1,10 +1,10 @@
-## Middleware in Redux
+# Middleware in Redux
 
 In Redux, you can use a middleware. Every dispatched action in Redux flows through this
 middleware. You can opt-in a specific feature in between dispatching an action and the moment
 it reaches the reducer.
 
-### Redux Logger
+## Redux Logger
 
 When you use it, it doesn’t change anything in
 your application in production. But it will make your life easier as developer when dealing with

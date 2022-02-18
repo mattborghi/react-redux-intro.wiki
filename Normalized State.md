@@ -1,4 +1,4 @@
-## Normalized State
+# Normalized State
 
 A best practice in Redux is a flat state structure. You don’t want to maintain an immutable state when it is deeply nested. It becomes tedious and unreadable even with spread operators. But often you don’t have control over your data structure, because it comes from a backend application via its API. When having a deeply nested data structure, you have two options:
 

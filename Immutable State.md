@@ -1,4 +1,4 @@
-## Immutable State
+# Immutable State
 
 So far, you have used built-in JavaScript functionalities to keep your data structures immutable.
 Such as `array.map()` and `array.concat(item)` for arrays or `Object.assign()` for objects. All of

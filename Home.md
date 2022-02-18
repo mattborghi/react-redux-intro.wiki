@@ -1,5 +1,5 @@
 > These notes are based on the book [Taming the State in React](https://leanpub.com/taming-the-state-in-react) by Robin Wieruch.
-# Redux
+# Basic Concepts
 
 **Redux** adopted a handful of constraints from the Flux architecture but not all of them. It has **Actions** that encapsulate information about the state update. It has a **Store** to save the state, too. However, the Store is a _singleton_. Thus, there are not multiple Stores like there used to be in the Flux architecture.
 In addition, there is no single Dispatcher. Instead, Redux uses multiple **Reducers**. Basically, Reducers pick up the information from Actions and “reduce” it to a new state that is saved in the Store. When state in the Store is changed, the **View** can act on this by subscribing to the Store.

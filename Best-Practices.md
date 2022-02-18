@@ -1,6 +1,6 @@
-## Best practices
+# Best practices
 
-### Actions
+## Actions
 
 - **Minimum Action Payload**: keep the payload in the action to a minimum.
 - **Action Type**: extracting the action type as variable. Because action, reducer and action
@@ -95,7 +95,7 @@
   }
   ```
 
-### Reducers
+## Reducers
 
 - **Initial State**: Before dispatching the first action, the Redux store will initialize by running
   through all reducers once. The initializing action, that is received in the reducer, is accompanied by the initial state that is specified in the `createStore()` function. However, if you leave out the initial state in the store initialization, the incoming state in the reducer will be undefined.
