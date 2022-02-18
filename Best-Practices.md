@@ -195,8 +195,11 @@
 
   - **Combined reducers**: When using combined reducers, you can embrace a more nuanced usage of the state initialization. The initial state object that is used for the `createStore()` function doesn’t have to include all substates that are introduced by the `combineReducers()` function. Thus, when a substate is undefined , the reducer can define the default substate. Otherwise, the default substate from the `createStore()` is used.
 
-- **Nested Reducers**:
+- **Nested Reducers**: Scaling reducers in a growing application that demand sophisticated state management can be handled as follows:
 
-```
+  - a reducer can care about different action types.
+  - a reducer can be split up into multiple reducers yet be combined as one root reducer for the store initialization.
 
-```
+  These steps are used to scale the reducers horizontally (even though combined reducers add at least one vertical level). A reducer operates on the global state or on a substate when using combined reducers. However, you can use nested reducers to introduce vertically clearer levels of substate.
+
+  While nested reducers can give you a better picture on your state, they can add more levels of complexity for your state, too. You should follow the practice of not nesting your state too deeply in the first place. Then you won’t run into nested reducers often.
