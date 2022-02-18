@@ -97,12 +97,106 @@
 
 ### Reducers
 
-- **Initial State**:
+- **Initial State**: Before dispatching the first action, the Redux store will initialize by running
+  through all reducers once. The initializing action, that is received in the reducer, is accompanied by the initial state that is specified in the `createStore()` function. However, if you leave out the initial state in the store initialization, the incoming state in the reducer will be undefined.
 
-- **Nested Data Structures**:
+  You can opt-in to specify initial state on a fine-grained level. If the incoming state is undefined , you can default with a JavaScript ES6 default parameter to a default initial state.
 
-- **Combined Reducer**:
+  ```javascript
+  function reducer(state = [], action) {
+    switch (action.type) {
+      case TODO_ADD: {
+        return applyAddTodo(state, action);
+      }
+      case TODO_TOGGLE: {
+        return applyToggleTodo(state, action);
+      }
+      default:
+        return state;
+    }
+  }
+  ```
 
-- **Clarification for Initial State**:
+- **Nested Data Structures**: The initial state is an empty list of todos. However, in a growing application you want to operate on more than todos. You might have a currentUser object that represents the logged in user in your application. In addition, you want to have a filter property to filter todos by their completed property. In a growing application, more objects and arrays will gather in the global state. That’s why your initial state shouldn’t be an empty list but an object that represents the state object. This object then has nested properties for todos , currentUser and filter.
+
+  ```javascript
+  const initialState = {
+    currentUser: null,
+    todos: [],
+    filter: "SHOW_ALL",
+  };
+  ```
+
+  But now we have to modify the reducer to handle the new complex state.
+
+  ```javascript
+  function applyAddTodo(state, action) {
+    const todo = Object.assign({}, action.todo, { completed: false });
+    const todos = state.todos.concat(todo);
+    return Object.assign({}, state, { todos });
+  }
+  function applyToggleTodo(state, action) {
+    const todos = state.todos.map((todo) =>
+      todo.id === action.todo.id
+        ? Object.assign({}, todo, { completed: !todo.completed })
+        : todo
+    );
+    return Object.assign({}, state, { todos });
+  }
+  ```
+
+- **Combined Reducer**: A reducer can grow horizontally by using action types, but it doesn’t scale at some point. You want to split it up into two reducers or introduce another reducer right from the beginning. Imagine you had a reducer that served your todos, but you want to have a reducer for the filter state for your todos eventually. Another use case could be to have a reducer for the currentUser that is logged in into your Todo application.
+
+  Separating reducers is usually by domain like todos, filter, or user. A todo reducer might be responsible to add, remove, edit and complete todos. A filter reducer is responsible to manage the filter state. A user reducer cares about user entities that could be the `currentUser` who is logged in in your application or a list of users who are assigned to todos. That’s where you could again split up the user reducer to a `currentUser` reducer and a `assignedUsers` reducer. You can imagine how this approach, introducing reducers by domain, scales very well.
+
+  Redux gives you a helper to combine multiple reducers into one root reducer: `combineReducers()`. The function takes an object as input that has a state as property name and a reducer as value.
+
+  ```javascript
+  const rootReducer = combineReducers({
+    todoState: todoReducer,
+    filterState: filterReducer,
+  });
+  ```
+
+  Afterward, the `rootReducer` can be used to initialize the Redux store instead of the single todo reducer.
+
+  ```javascript
+  const store = createStore(rootReducer);
+  ```
+
+  But what about the reducers themselves? There is already one reducer that cares about the todos. The `filterReducer` is not there yet. It would look something like the following:
+
+  ```javascript
+  function filterReducer(state = "SHOW_ALL", action) {
+    switch (action.type) {
+      case FILTER_SET: {
+        return applySetFilter(state, action);
+      }
+      default:
+        return state;
+    }
+  }
+  ```
+
+  The property keys for the intermediate layer are those defined in the `combineReducers()` function. However, in your reducers the incoming state is not the global state object anymore. It is their defined substate from the `combinedReducers()` function. The `todoReducer` doesn’t know anything about the `filterState` and the `filterReducer` doesn’t know anything about the todoState . The `filterReducer` and `todoReducer` can use the JavaScript ES6 default parameter to define their initial state.
+
+  Now your apply function in the reducers have to operate on these substates again.
+
+  ```javascript
+  function applySetFilter(state, action) {
+    return action.filter;
+  }
+  ```
+
+  It is crucial knowledge to split up your global state into substates. These substates can be managed by their reducers who only operate on these substates. In addition, each reducer can be responsible to define the initial substate.
+
+- **Clarification for Initial State**: 
+  - **One plain reducer**: When using only one plain reducer, the initial state in `createStore()` dominates the initial state in the reducer. The initial state in the reducer only works when the incoming initial state is undefined because then it can apply a default state. But the initial state is already defined in `createStore()` and thus utilized by the reducer.
+
+  - **Combined reducers**: When using combined reducers, you can embrace a more nuanced usage of the state initialization. The initial state object that is used for the `createStore()` function doesn’t have to include all substates that are introduced by the `combineReducers()` function. Thus, when a substate is undefined , the reducer can define the default substate. Otherwise, the default substate from the `createStore()` is used.
 
 - **Nested Reducers**:
+
+```
+
+```
